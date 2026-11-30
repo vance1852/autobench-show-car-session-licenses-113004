@@ -1,0 +1,107 @@
+{
+  "car": {
+    "id": "V",
+    "functions": [
+      "audio",
+      "image"
+    ]
+  },
+  "screens": {
+    "S1": {
+      "functions": [
+        "audio",
+        "image"
+      ]
+    },
+    "S2": {
+      "functions": [
+        "audio"
+      ]
+    }
+  },
+  "licenses": [
+    {
+      "id": "I",
+      "scope": "V",
+      "function": "image",
+      "slots": 1
+    },
+    {
+      "id": "A",
+      "scope": "V",
+      "function": "audio",
+      "slots": 2
+    }
+  ],
+  "sessions": [
+    {
+      "id": "old",
+      "screen": "S1",
+      "uses": [
+        "I",
+        "A"
+      ],
+      "expires": 15
+    }
+  ],
+  "events": [
+    {
+      "device": "S1",
+      "kind": "offline",
+      "session": "old",
+      "at": 7
+    },
+    {
+      "device": "S2",
+      "kind": "accepted",
+      "want": [
+        "audio",
+        "image"
+      ],
+      "at": 8
+    },
+    {
+      "device": "staff",
+      "kind": "recall",
+      "session": "old",
+      "at": 8
+    },
+    {
+      "device": "S2",
+      "kind": "read-active",
+      "functions": [
+        "audio"
+      ],
+      "at": 9
+    },
+    {
+      "device": "S2",
+      "kind": "read-active",
+      "functions": [
+        "audio",
+        "image"
+      ],
+      "at": 10
+    },
+    {
+      "device": "S1",
+      "kind": "observed-stop",
+      "session": "old",
+      "at": 11,
+      "received": 12
+    }
+  ],
+  "program": {
+    "full": [
+      "audio",
+      "image"
+    ],
+    "basic": [
+      "audio"
+    ]
+  },
+  "nextScene": [
+    9,
+    14
+  ]
+}
